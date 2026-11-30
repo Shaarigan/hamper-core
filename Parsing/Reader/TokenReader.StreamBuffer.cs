@@ -35,6 +35,12 @@ namespace Soe.Parsing
             Char32 this[int index] { get; set; }
 
             /// <summary>
+            /// Appends a character to the buffer to be consumed next
+            /// </summary>
+            /// <param name="value">The next character to be read</param>
+            void Append(Char32 value);
+            
+            /// <summary>
             /// Moves the stream pointer to next available position if possible
             /// </summary>
             /// <returns>True if the pointer was moved, false otherwise</returns>
@@ -89,17 +95,24 @@ namespace Soe.Parsing
         }
 
         /// <inheritdoc/>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        void IStreamBuffer.Append(Char32 value)
+        {
+            buffer.Add((int)value);
+        }
+        
+        /// <inheritdoc/>
         bool IStreamBuffer.MoveNext()
         {
             if (position == buffer.Count)
             {
                 if (!source.EndOfStream)
                 {
-                    buffer.Add(source.Read());
+                    Fetch();
                 }
                 else return false;
             }
-            Position++;
+            StreamBuffer.Position++;
             return true;
         }
 
@@ -145,7 +158,8 @@ namespace Soe.Parsing
                     else throw new InvalidDataException();
                 }
                 buffer.Add(c);
-
+                slice++;
+                
                 return c;
             }
             else return Char32.Invalid;
@@ -156,7 +170,7 @@ namespace Soe.Parsing
         Char32 IStreamBuffer.GetNext()
         {
             Char32 result = StreamBuffer.Peek();
-            Position++;
+            StreamBuffer.Position++;
 
             return result;
         }

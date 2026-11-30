@@ -25,7 +25,7 @@ namespace Soe.Runtime
                     {
                         buffer.Clear();
 
-                        Position--;
+                        StreamBuffer.Position--;
                         GetStringLiteral(StreamBuffer.GetNext());
                         token = CommandToken.ArgumentValue;
 
@@ -104,7 +104,7 @@ namespace Soe.Runtime
                     {
                         buffer.Clear();
 
-                        Position--;
+                        StreamBuffer.Position--;
                         GetStringLiteral(Scripting.WhiteSpace.Space);
                         token = (isValue) ? CommandToken.ArgumentValue : CommandToken.FloatingValue;
                     }
@@ -129,7 +129,7 @@ namespace Soe.Runtime
                 case (UInt32)Scripting.Punctuation.EqualsSign:
                 case (UInt32)Scripting.Punctuation.Colon:
                     {
-                        Position++;
+                        StreamBuffer.Position++;
                         isValue = true;
                     }
                     break;
@@ -140,7 +140,7 @@ namespace Soe.Runtime
                     {
                         if (IsSpaceCharacter(Current))
                         {
-                            Position++;
+                            StreamBuffer.Position++;
                             isValue = false;
                         }
                         else return isValue;

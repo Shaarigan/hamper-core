@@ -201,7 +201,7 @@ namespace Soe.Json
                         break;
                     default: return false;
                 }
-                Position++;
+                StreamBuffer.Position++;
             }
             buffer.Append(result);
             return true;
@@ -304,7 +304,7 @@ namespace Soe.Json
                     case ComparisonState.Failure: return false;
                     case ComparisonState.Next: compState++; break;
                 }
-                Position++;
+                StreamBuffer.Position++;
             }
         }
 
@@ -347,7 +347,7 @@ namespace Soe.Json
                     case ComparisonState.Failure: return false;
                     case ComparisonState.Next: compState++; break;
                 }
-                Position++;
+                StreamBuffer.Position++;
             }
         }
 
@@ -381,7 +381,7 @@ namespace Soe.Json
                     case ComparisonState.Failure: return false;
                     case ComparisonState.Next: compState++; break;
                 }
-                Position++;
+                StreamBuffer.Position++;
             }
         }
 

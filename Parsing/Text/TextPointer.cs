@@ -39,6 +39,12 @@ namespace Soe.Parsing
             get { return column; }
         }
 
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static TextPointer operator +(TextPointer ptr, int offset)
+        {
+            return new TextPointer(ptr.Line, ptr.Column + offset);    
+        }
+        
         /// <inheritdoc/>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public override string ToString()

@@ -52,7 +52,8 @@ namespace Soe.Json
                 case (UInt32)Scripting.Digit.Eight:
                 case (UInt32)Scripting.Digit.Nine:
                     {
-                        Position = -1;
+                        StreamBuffer.Position--;
+                        
                         buffer.Clear();
                         if (GetNumeric())
                         {
@@ -164,31 +165,11 @@ namespace Soe.Json
         }
         void Trim()
         {
-            for (; ; ) switch (StreamBuffer.Peek())
+            Char32 c = StreamBuffer.Peek();
+            while (c.IsWhiteSpace() || c.IsLineBreak())
             {
-                #region LineBreak
-                case (UInt32)Scripting.LineBreak.CarriageReturn:
-                    {
-                        if (StreamBuffer.Peek(1) == Scripting.LineBreak.LineFeed)
-                        {
-                            StreamBuffer[Position] = Scripting.WhiteSpace.Space;
-                            continue;
-                        }
-                    }
-                    goto default;
-                #endregion
-
-                #region WhiteSpace
-                default:
-                    {
-                        if (Current.IsWhiteSpace() || Current.IsLineBreak())
-                        {
-                            Position++;
-                        }
-                        else return;
-                    }
-                    break;
-                #endregion
+                StreamBuffer.Position++;
+                c = StreamBuffer.Peek();
             }
         }
     }

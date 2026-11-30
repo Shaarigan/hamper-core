@@ -40,8 +40,16 @@ namespace Soe.Parsing
         {
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get { return position; }
+        }
+
+        private int slice;
+        /// <summary>
+        /// Gets the current slice in characters read from the underlying source
+        /// </summary>
+        public int Slice
+        {
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            protected set { StreamBuffer.Position = value; }
+            get { return slice; }
         }
 
         /// <summary>
@@ -130,6 +138,7 @@ namespace Soe.Parsing
         {
             buffer.RemoveRange(0, position);
             position = 0;
+            slice = 0;
         }
 
         /// <inheritdoc/>
